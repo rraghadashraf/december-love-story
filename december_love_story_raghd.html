@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>December, A Little Love Story</title>
+<style>
+:root{--pink:#f6a9c7;--deep:#b94f7b;--cream:#fff8fb;--rose:#ffe3ee}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at top,#fff 0,#fff0f6 48%,#fbd3e3 100%);color:#75445b;display:grid;place-items:center;padding:20px;overflow-x:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;opacity:.5}
+.hearts span{position:absolute;bottom:-40px;animation:float 12s linear infinite;font-size:20px}
+.hearts span:nth-child(1){left:8%;animation-delay:0s}.hearts span:nth-child(2){left:25%;animation-delay:3s}.hearts span:nth-child(3){left:48%;animation-delay:6s}.hearts span:nth-child(4){left:72%;animation-delay:1s}.hearts span:nth-child(5){left:90%;animation-delay:4s}
+@keyframes float{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+.card{width:min(680px,100%);background:#ffffffdf;border:1px solid #f5c6d8;border-radius:28px;padding:clamp(24px,6vw,48px);box-shadow:0 18px 55px #b94f7b22;text-align:center;position:relative}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font:11px Arial,sans-serif;color:#c47798}
+h1{font-size:clamp(30px,7vw,48px);font-weight:normal;line-height:1.1;margin:12px 0;color:#b94f7b}
+h2{font-weight:normal;color:#b94f7b;font-size:28px}
+p{line-height:1.7;font-size:17px}
+button{border:0;border-radius:999px;padding:13px 23px;background:#d978a0;color:white;font-size:15px;cursor:pointer;margin:8px;box-shadow:0 6px 16px #d978a044;transition:.2s}
+button:hover{transform:translateY(-2px);background:#bd5d86}
+button.secondary{background:#fff0f6;color:#a84e75;border:1px solid #efbfd2}
+.options{display:flex;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.hidden{display:none}
+.small{font:12px Arial,sans-serif;letter-spacing:1px;color:#bd7a96}
+.chat{max-width:460px;margin:22px auto;text-align:left}
+.bubble{padding:13px 17px;border-radius:18px;margin:10px 0;line-height:1.5;background:#fff0f6;width:fit-content;max-width:90%}
+.bubble.right{margin-left:auto;background:#f7d5e3}
+.progress{height:5px;background:#f7dce7;border-radius:8px;margin:22px 0 5px;overflow:hidden}
+.progress div{height:100%;width:0;background:#d978a0;transition:.4s}
+.envelope{font-size:76px;cursor:pointer;display:inline-block;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.letter{text-align:left;white-space:pre-wrap;line-height:1.95;font-size:16px;background:#fffafd;border:1px solid #f4d1df;border-radius:18px;padding:22px;margin-top:20px;max-height:55vh;overflow:auto}
+.signature{text-align:right;color:#b94f7b;font-style:italic;margin-top:18px}
+footer{margin-top:24px;font:11px Arial,sans-serif;letter-spacing:2px;color:#c58aa3}
+</style>
+</head>
+<body>
+<div class="hearts"><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span></div>
+<main class="card">
+<section id="s1">
+<div class="eyebrow">A little surprise for you</div>
+<h1>December,<br>A Little Love Story</h1>
+<p>I made a little something for you.<br>It's not just a game… it's a little piece of my heart. ♡</p>
+<p><strong>Hey, Ibrahim… are you ready?</strong></p>
+<button onclick="show('song',1)">Start our little story 💗</button>
+<footer>MADE WITH LOVE · RAGHD ♡</footer>
+</section>
+
+<section id="song" class="hidden">
+<div class="eyebrow">A little piece of us</div>
+<h2>Our Song ♡</h2>
+<p>Some songs just feel like us.</p>
+<div style="background:#fff0f6;border:1px solid #efbfd2;border-radius:20px;padding:14px;margin:20px auto;max-width:360px">
+  <div style="font-size:42px;margin-bottom:8px">🎧</div>
+  <strong style="color:#b94f7b">W Malo</strong>
+  <div class="small" style="margin:6px 0 14px">AMR DIAB</div>
+  <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/3xWMWu0ubXAClzY6gMbwdw?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  <p style="font-size:13px;margin-bottom:4px">If the player doesn't load,</p>
+  <a href="https://open.spotify.com/track/3xWMWu0ubXAClzY6gMbwdw" target="_blank" rel="noopener" style="color:#b94f7b">listen on Spotify ♡</a>
+</div>
+<button onclick="show('s2',1)">Continue our story →</button>
+</section>
+
+<section id="s2" class="hidden">
+<div class="eyebrow">Chapter one</div><h2>Just one little question…</h2>
+<div class="chat">
+<div class="bubble">If our story were a place, where would it be? 💭</div>
+</div>
+<div class="options">
+<button class="secondary" onclick="answer('A place where we can laugh forever ♡')">Somewhere we can laugh forever</button>
+<button class="secondary" onclick="answer('Anywhere, as long as we are together ♡')">Anywhere, as long as we're together</button>
+</div>
+<p id="reply" class="hidden"></p>
+<button id="next2" class="hidden" onclick="show('s3',2)">Next little surprise →</button>
+</section>
+
+<section id="s3" class="hidden">
+<div class="eyebrow">Chapter two</div><h2>A tiny reminder</h2>
+<div class="chat">
+<div class="bubble">You made it this far. So here's something I want you to know…</div>
+<div class="bubble right">Some people become a part of our days. And some become a part of our hearts. ♡</div>
+<div class="bubble">You already know which one you are.</div>
+</div>
+<button onclick="startQuestions()">Answer three little questions →</button>
+</section>
+
+<section id="questions" class="hidden">
+<div class="eyebrow">A little Q&A</div>
+<h2>Three things I want to know…</h2>
+<p>Take your time, my love. I really want to know your answers. ♡</p>
+<div id="questionArea"></div>
+<button id="submitAnswers" onclick="saveAnswers()" class="hidden">Save my answers 💗</button>
+<p id="savedNote" class="hidden">Your answers are saved on this device. ♡</p>
+<button id="toLetter" class="hidden" onclick="show('s4',3)">Continue to your surprise →</button>
+</section>
+
+<section id="s4" class="hidden">
+<div class="eyebrow">Your final surprise</div>
+<h2>A letter, just for you</h2>
+<p>Before you read this… promise me you'll read every word.<br>Because every single one comes from my heart. ❤️</p>
+<div class="envelope" onclick="openLetter()" role="button" aria-label="Open love letter">💌</div>
+<p class="small">TAP THE LETTER TO OPEN</p>
+</section>
+
+<section id="s5" class="hidden">
+<div class="eyebrow">From my heart to yours</div>
+<h1 style="font-size:36px">To my Ibrahim,</h1>
+<p class="small" style="text-align:center;font-style:italic">From the girl who never wants us to become strangers. ♡</p>
+<div class="letter" id="letter"></div>
+<div class="signature">From Raghd, with love ♡</div>
+<footer>DECEMBER · OUR LITTLE STORY</footer>
+</section>
+<div class="progress"><div id="bar"></div></div>
+</main>
+<script>
+function show(id,n){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.getElementById('bar').style.width=(n*25)+'%';
+}
+function answer(t){
+ const r=document.getElementById('reply');r.textContent=t;r.classList.remove('hidden');
+ document.getElementById('next2').classList.remove('hidden');
+}
+const prompts = [
+ "What's your favorite thing about our relationship?",
+ "What's something you wish you could tell me over and over again?",
+ "What's the thing you love most about me?"
+];
+let answers = ["","",""], currentQuestion = 0;
+function startQuestions(){
+ show('questions',3);
+ renderQuestion();
+}
+function renderQuestion(){
+ const area=document.getElementById('questionArea');
+ area.innerHTML='';
+ const q=document.createElement('div');
+ q.innerHTML=`<p class="small">QUESTION ${currentQuestion+1} OF 3</p><h2 style="font-size:23px">${prompts[currentQuestion]}</h2>`;
+ const input=document.createElement('textarea');
+ input.id='answerInput'; input.rows=4; input.placeholder='Write your answer here…';
+ input.style.cssText='width:100%;padding:15px;border:1px solid #efbfd2;border-radius:15px;background:#fffafd;color:#75445b;font:16px Georgia;resize:vertical';
+ input.value=answers[currentQuestion];
+ q.appendChild(input);
+ const nav=document.createElement('div');nav.className='options';
+ if(currentQuestion>0){
+  const back=document.createElement('button');back.className='secondary';back.textContent='← Back';
+  back.onclick=()=>{answers[currentQuestion]=document.getElementById('answerInput').value;currentQuestion--;renderQuestion()};
+  nav.appendChild(back);
+ }
+ const next=document.createElement('button');
+ next.textContent=currentQuestion===2?'Review answers ♡':'Next question →';
+ next.onclick=()=>{
+  answers[currentQuestion]=document.getElementById('answerInput').value.trim();
+  if(!answers[currentQuestion]){alert('Write a little something before continuing ♡');return;}
+  if(currentQuestion<2){currentQuestion++;renderQuestion();}
+  else{renderReview();}
+ };
+ nav.appendChild(next);q.appendChild(nav);area.appendChild(q);
+}
+function renderReview(){
+ const area=document.getElementById('questionArea');area.innerHTML='<h2 style="font-size:23px">Your answers ♡</h2>';
+ prompts.forEach((prompt,i)=>{
+  const item=document.createElement('div');item.className='bubble';item.style.width='100%';
+  const strong=document.createElement('strong');strong.textContent=prompt;
+  const ans=document.createElement('p');ans.textContent=answers[i];ans.style.marginBottom='0';
+  item.append(strong,ans);area.appendChild(item);
+ });
+ document.getElementById('submitAnswers').classList.remove('hidden');
+}
+function saveAnswers(){
+ // This standalone HTML can only retain answers in the browser/device where it is opened.
+ // Remote delivery requires connecting a hosted form or database.
+ try{localStorage.setItem('raghd_ibrahim_answers',JSON.stringify({answers:prompts.map((q,i)=>({question:q,answer:answers[i]})),savedAt:new Date().toISOString()}));}catch(e){}
+ document.getElementById('submitAnswers').classList.add('hidden');
+ document.getElementById('savedNote').classList.remove('hidden');
+ document.getElementById('toLetter').classList.remove('hidden');
+}
+function openLetter(){
+ const letter = `والله انا كرييتيف اووي اول حاجه و اكتر حاجه هماني  ان انت اطول حد عشت معاه حاجه حقيقيه حتى لو من جوايا انا بس متوقعتش ييجي يوم و اعرف حد بالعمق ده عشان كده بشوف اي حاجه بينا كبيره يارب يارب تفضل حلاوة كل حاجه بينا لسه موجوده و متخلصش ابدا و مش عايزه ييجي يوم و نبقى أغراب عن بعض و مينفعش القرب ده كله ينتهي ببعد و لا هقدر على كده والله ما في كلمه هتوصفلك بحبك قد ايه و قد ايه انت تهمني و بالنسبه ليا حاجه كبيره اوي بخاف اخسرها بخاف على زعلها بخاف عليها اوي ممكن تكون فيك حاجات انت مش واخد بالك منها بس انا باخد بالي من كل حاجه صغيره تخصك ساعات بحس ان مفيش حد حافظك زيي و لا فاهمك زيي حتى مش بحبك تبقى زعلان من اي حاجه بيبقى نفسي اخد من زعلي و احطه فيا ولا اشوفك متضايق دايما بشوفك ف كل حاجه حلوه بتحصلي و بشوفنا ف اي اتنين علاقتهم ناجحه حتى لو علاقتنا مش كده بس مش نفسي فالحياه غير انها تبقى اكتر حاجه بيرفكت شوفتها لو يومي وحش اوي بس بفكر فيك و ببقى كويسه هو حرفيا ساعات الراحه بتجيني لما افكر فيك مش عايزه يوم تيجي حاجه و تبعدنا نفسي تفضل تحاول عشاني دايما وانا مش هعمل غير كده بخاف يا ابراهيم بخاف واحده غيري تحبك الفكره نفسها مش مريحاني ابدا و مخوفاني دايما بخاف نكمل سنين و ييجي يوم كل حاجه تبوظ بغير تكمل حياتك مع غيري لو بعد الشر و حصلت حاجه من دول هتفضل احسن شخص دخل حياتي و عايزاك تبقى عارف ان وقتها مش هلاقي حد احبه زي ما بحبك .... يارب منبعدش ابدا ولا حاجه تقف بينا و ربنا يخليك ليا يعيوني نكمل اللي باقي من حياتنا مع بعض و اشوفك دايما احسن حد بحبك اوي اوي اوي اوي`;
+ document.getElementById('letter').textContent=letter;
+ show('s5',4);
+}
+</script>
+</body>
+</html>
